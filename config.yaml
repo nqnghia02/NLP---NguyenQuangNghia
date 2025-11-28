@@ -1,0 +1,39 @@
+## -------- CONFIGURATION FOR EN-VI TRANSLATION -------- ##
+save_data: data/processed/
+src_vocab: data/vocab.en
+tgt_vocab: data/vocab.vi
+
+data:
+  corpus_1:
+    path_src: data/train.en
+    path_tgt: data/train.vi
+  valid:
+    path_src: data/valid.en
+    path_tgt: data/valid.vi
+
+save_model: models/envi_model
+save_checkpoint_steps: 5000
+train_steps: 50000
+valid_steps: 5000
+batch_size: 64
+
+src_vocab_size: 50000
+tgt_vocab_size: 50000
+
+src_seq_length: 100
+tgt_seq_length: 100
+
+encoder_type: rnn
+decoder_type: rnn
+rnn_type: LSTM
+word_vec_size: 256
+rnn_size: 512
+layers: 2
+
+dropout: 0.3
+optim: adam
+learning_rate: 0.001
+max_grad_norm: 5
+
+gpu_ranks: []
+world_size: 1
